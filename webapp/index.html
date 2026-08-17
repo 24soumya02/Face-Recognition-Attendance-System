@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Face Recognition Attendance System</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👤</text></svg>" />
+</head>
+<body>
+  <header>
+    <h1>Face Recognition Attendance System</h1>
+    <div id="modelStatus" class="pill pending">Loading models…</div>
+  </header>
+
+  <main>
+    <aside class="panel">
+      <nav class="tabs">
+        <button class="tab active" data-tab="register">Register Student</button>
+        <button class="tab" data-tab="attendance">Take Attendance</button>
+        <button class="tab" data-tab="report">View Report</button>
+      </nav>
+
+      <!-- REGISTER -->
+      <section id="tab-register" class="tab-body active">
+        <h2>Register Student</h2>
+        <label>Student ID
+          <input type="text" id="regId" placeholder="e.g. CS101" autocomplete="off" />
+        </label>
+        <label>Name
+          <input type="text" id="regName" placeholder="e.g. Rahul Sharma" autocomplete="off" />
+        </label>
+        <button id="captureBtn" class="primary" disabled>Capture Samples</button>
+        <div id="regProgress" class="muted">—</div>
+        <div id="faceCounter" class="muted">Live detection: waiting for camera…</div>
+        <div class="statusBox" id="regStatus"></div>
+        <h3>Registered students</h3>
+        <ul id="studentList" class="student-list"></ul>
+      </section>
+
+      <!-- ATTENDANCE -->
+      <section id="tab-attendance" class="tab-body">
+        <h2>Take Attendance</h2>
+        <button id="attBtn" class="primary" disabled>Start Attendance</button>
+        <div id="attStatus" class="statusBox"></div>
+        <h3>Marked today</h3>
+        <ul id="todayList" class="student-list"></ul>
+      </section>
+
+      <!-- REPORT -->
+      <section id="tab-report" class="tab-body">
+        <h2>View Report</h2>
+        <div class="row">
+          <label>Date
+            <input type="date" id="reportDate" />
+          </label>
+          <button id="refreshBtn" class="primary">Refresh</button>
+          <button id="exportBtn">Export CSV</button>
+        </div>
+        <div id="reportSummary" class="muted"></div>
+        <table id="reportTable">
+          <thead>
+            <tr><th>#</th><th>Student ID</th><th>Name</th><th>Time</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <button id="resetBtn" class="danger">Clear all data</button>
+      </section>
+    </aside>
+
+    <section class="camera-panel panel">
+      <div class="stage">
+        <video id="video" autoplay muted playsinline></video>
+        <canvas id="overlay"></canvas>
+        <div id="camHint" class="cam-hint">Camera starting…</div>
+      </div>
+      <div id="log" class="log"></div>
+    </section>
+  </main>
+
+  <script src="lib/face-api.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
